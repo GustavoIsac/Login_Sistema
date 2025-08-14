@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login & Cadastro</title>
+
+  <!-- Fonte Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <!-- CSS local relativo -->
+  <link rel="stylesheet" href="css/login_style.css" />
+
+  <!-- Font Awesome para ícones -->
+  <script
+    src="https://kit.fontawesome.com/a076d05399.js"
+    crossorigin="anonymous"
+    defer
+  ></script>
+
+  <style>
+    /* Mensagens */
+    #mensagem,
+    #mensagem-erro {
+      padding: 10px;
+      border-radius: 5px;
+      margin-bottom: 15px;
+      text-align: center;
+      opacity: 1;
+      transition: opacity 1s ease;
+      display: none;
+    }
+    #mensagem {
+      background-color: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+    #mensagem-erro {
+      background-color: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+
+    /* Popup cadastro */
+    .popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    padding: 20px; /* espaçamento lateral */
+    }
+
+    /* Popup */
+    .popup {
+    background: #fff;
+    padding: 25px 30px;
+    border-radius: 10px;
+    width: 700px;
+    max-width: 95vw;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-gap: 20px;
+    box-sizing: border-box;
+    }
+
+    /* Botão fechar no topo direito */
+    .popup .fechar {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    font-size: 28px;
+    cursor: pointer;
+    font-weight: bold;
+    color: #333;
+    transition: color 0.3s ease;
+    z-index: 10;
+    }
+    .popup .fechar:hover {
+    color: #20735b;
+    }
+
+    /* Form dentro do popup */
+    .popup form {
+    grid-column: 1 / -1; /* o formulário ocupa as duas colunas */
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-gap: 18px 25px;
+    }
+
+    /* Inputs e selects - metade da largura do popup */
+    .popup form input,
+    .popup form select {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 15px;
+    border: 1.5px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease;
+    }
+    .popup form input:focus,
+    .popup form select:focus {
+    outline: none;
+    border-color: #20735b;
+    }
+
+    /* Textarea ocupa 2 colunas (largura total) */
+    .popup form textarea {
+    grid-column: 1 / -1;
+    width: 100%;
+    padding: 12px;
+    font-size: 15px;
+    border: 1.5px solid #ccc;
+    border-radius: 6px;
+    resize: vertical;
+    min-height: 80px;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease;
+    }
+    .popup form textarea:focus {
+    outline: none;
+    border-color: #20735b;
+    }
+
+    /* Botão registrar ocupa 2 colunas e fica grande */
+    .popup form button {
+    grid-column: 1 / -1;
+    background-color: #20735b;
+    color: #fff;
+    border: none;
+    padding: 14px;
+    font-size: 18px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-top: 10px;
+    }
+    .popup form button:hover {
+    background-color: #12594c;
+    }
+
+    /* Responsividade simples para telas pequenas */
+    @media (max-width: 720px) {
+    .popup {
+        width: 95vw;
+        max-height: 90vh;
+        padding: 20px;
+        grid-template-columns: 1fr;
+    }
+    .popup form {
+        grid-template-columns: 1fr;
+    }
+    .popup form textarea,
+    .popup form button {
+        grid-column: auto;
+    }
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-container">
+    <!-- Login -->
+    <div class="auth-form-container">
+      <div class="logo-mobile">
+        <img src="css/logo.png" alt="Logo" />
+      </div>
+
+      <!-- Mensagens -->
+      <div id="mensagem" class="message success-message"></div>
+      <div id="mensagem-erro" class="message error-message"></div>
+
+      <div class="auth-card">
+        <h2 class="auth-title">Acesse sua conta</h2>
+        <p class="auth-subtitle">Entre com seus dados para continuar</p>
+
+        <form action="php/login.php" method="POST" class="auth-form">
+          <div class="input-group">
+            <input type="email" name="email" placeholder=" " required />
+            <label>E-mail</label>
+            <span class="input-icon"><i class="fas fa-envelope"></i></span>
+          </div>
+
+          <div class="input-group">
+            <input type="password" name="senha" placeholder=" " required />
+            <label>Senha</label>
+            <span class="input-icon"><i class="fas fa-lock"></i></span>
+          </div>
+
+          <button type="submit" class="auth-button">
+            <span>Entrar</span>
+            <i class="fas fa-arrow-right"></i>
+          </button>
+        </form>
+
+        <div class="auth-footer">
+          <p>Não tem conta? 
+            <a href="#" id="abrirCadastro" class="auth-link">Cadastre-se</a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Apresentação -->
+    <div class="auth-presentation">
+      <div class="presentation-content">
+        <img src="css/logotip.png" alt="Logo" class="presentation-logo" />
+        <h1 class="presentation-title">Bem-vindo a Wip</h1>
+        <p class="presentation-text">
+          Soluções inteligentes para otimizar seu trabalho e aumentar sua produtividade.
+        </p>
+
+        <div class="features-list">
+          <div class="feature">
+            <i class="fas fa-check-circle"></i>
+            <span>Sofware de gestão pessoal</span>
+          </div>
+          <div class="feature">
+            <i class="fas fa-check-circle"></i>
+            <span>Interface intuitiva</span>
+          </div>
+          <div class="feature">
+            <i class="fas fa-check-circle"></i>
+            <span>liberdade e confidêncialidade</span>
+          </div>
+          
+        </div>
+      </div>
+
+      <div class="presentation-footer">
+        <p>© 2025 Todos os direitos reservados\ dev: Gustavo isac</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- POPUP CADASTRO -->
+  <div class="popup-overlay" id="popupCadastro">
+  <div class="popup">
+    <span class="fechar" id="fecharPopup">&times;</span>
+    <h2>Cadastro Completo</h2>
+    
+    <form action="php/registrar.php" method="POST" class="cadastro-form">
+      
+      <input type="text" name="nome_completo" placeholder="Nome completo" required />
+      <input type="email" name="email" placeholder="E-mail" required />
+      
+      <input type="password" name="senha" placeholder="Senha" required />
+      <input type="password" name="confirmar_senha" placeholder="Confirmar senha" required />
+      
+      <input type="text" name="cpf" placeholder="CPF" required />
+      
+      <input type="date" name="data_nascimento" required />
+      <input type="tel" name="telefone" placeholder="Telefone" />
+      
+      <input type="text" name="endereco" placeholder="Endereço" />
+      <input type="text" name="cidade" placeholder="Cidade" />
+      <input type="text" name="estado" placeholder="Estado" maxlength="2" />
+      <input type="text" name="cep" placeholder="CEP" />
+      
+      <select name="sexo" required>
+        <option value="" disabled selected>Sexo</option>
+        <option value="Masculino">Masculino</option>
+        <option value="Feminino">Feminino</option>
+        <option value="Outro">Outro</option>
+      </select>
+      
+      <textarea name="observacoes" placeholder="Observações"></textarea>
+      
+      <button type="submit">Registrar</button>
+    </form>
+  </div>
+  </div>
+
+
+  <script>
+    // Mostrar popup cadastro
+    const abrirCadastroBtn = document.getElementById('abrirCadastro');
+    const popupCadastro = document.getElementById('popupCadastro');
+    const fecharPopupBtn = document.getElementById('fecharPopup');
+
+    abrirCadastroBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      popupCadastro.style.display = 'flex';
+    });
+
+    fecharPopupBtn.addEventListener('click', () => {
+      popupCadastro.style.display = 'none';
+    });
+
+    // Fechar popup clicando fora da área
+    popupCadastro.addEventListener('click', (e) => {
+      if (e.target === popupCadastro) {
+        popupCadastro.style.display = 'none';
+      }
+    });
+
+    // Mensagens de sucesso e erro via URL
+    const params = new URLSearchParams(window.location.search);
+
+    if (params.get('cadastro') === 'sucesso') {
+      const msg = document.getElementById('mensagem');
+      msg.textContent = 'Cadastro realizado com sucesso! Faça seu login abaixo.';
+      msg.style.display = 'block';
+
+      setTimeout(() => {
+        msg.style.opacity = '0';
+        setTimeout(() => {
+          msg.style.display = 'none';
+          msg.textContent = '';
+          if (window.history.replaceState) {
+            const url = new URL(window.location);
+            url.searchParams.delete('cadastro');
+            window.history.replaceState({}, document.title, url.toString());
+          }
+        }, 1000);
+      }, 5000);
+    }
+
+    if (params.get('erro') === 'senha') {
+      const msgErro = document.getElementById('mensagem-erro');
+      msgErro.textContent = 'Senha incorreta. Tente novamente.';
+      msgErro.style.display = 'block';
+
+      setTimeout(() => {
+        msgErro.style.opacity = '0';
+        setTimeout(() => {
+          msgErro.style.display = 'none';
+          msgErro.textContent = '';
+          if (window.history.replaceState) {
+            const url = new URL(window.location);
+            url.searchParams.delete('erro');
+            window.history.replaceState({}, document.title, url.toString());
+          }
+        }, 1000);
+      }, 5000);
+    }
+
+    if (params.get('erro') === 'usuario') {
+      const msgErro = document.getElementById('mensagem-erro');
+      msgErro.textContent = 'Usuário não encontrado. Verifique o e-mail.';
+      msgErro.style.display = 'block';
+
+      setTimeout(() => {
+        msgErro.style.opacity = '0';
+        setTimeout(() => {
+          msgErro.style.display = 'none';
+          msgErro.textContent = '';
+          if (window.history.replaceState) {
+            const url = new URL(window.location);
+            url.searchParams.delete('erro');
+            window.history.replaceState({}, document.title, url.toString());
+          }
+        }, 1000);
+      }, 5000);
+    }
+  </script>
+</body>
+</html>
